@@ -1,7 +1,7 @@
 import ProductsPage from "./ProductsPage";
 import OrdersPage from "./OrdersPage";
 import UserPage from "./UserPage";
-import InspirationApi from "./InspirationApi";
+import InspirationAPI from "./InspirationAPI";
 import ProgressBar from "./ProgressBar";
 function MainContent({activePage}){
     
@@ -27,7 +27,7 @@ function MainContent({activePage}){
             if(activePage ==="inspirationAPI"){
         return (
             <main className="main">
-                <InspirationApi />
+                <InspirationAPI />
                 </main>
         )}
       
