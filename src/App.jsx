@@ -1,21 +1,23 @@
 import DashBoredLayouts from "./layouts/DashboradLayouts";
-import { BrowserRouter , Router , Route, Navigate, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Navigate, Routes } from "react-router-dom";
 import Login from "./pages/Login";
 import { useState } from "react";
+
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+
   return (
-
-  <BrowserRouter>
-  <Routes>
-<Route element ={<Login setIsLoggedIn={setIsLoggedIn}/>} path ="/Login"></Route>
-<Route path="/dashbored" element={ isLoggedIn?<DashBoredLayouts setIsLoggedIn={setIsLoggedIn} />:<Navigate to="/Login"/> }></Route>
-  </Routes>
-    <DashBoredLayouts/>
-  </BrowserRouter>
-
-
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigate to="/login" />} />
+        <Route path="/login" element={<Login setIsLoggedIn={setIsLoggedIn} />} />
+        <Route 
+          path="/dashboard" 
+          element={isLoggedIn ? <DashBoredLayouts setIsLoggedIn={setIsLoggedIn} /> : <Navigate to="/login" />} 
+        />
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
 export default App;

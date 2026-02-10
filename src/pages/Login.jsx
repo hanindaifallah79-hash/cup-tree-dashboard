@@ -8,7 +8,7 @@ function Login({setIsLoggedIn}){
     const handleLogIn=(e) =>{ 
 e.preventDefault();
 if(email ==="han@gmail.com" &&password==="123456"){
-setIsLoggedIn(true);
+setIsLoggedIn(false);
 navigate("/dashboard");
 
 }else{ setError("Invalid email or password");}
